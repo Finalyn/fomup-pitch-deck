@@ -2,8 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Building2, CalendarHeart, Martini, Music2 } from "lucide-react";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { BottleViewer } from "@/components/BottleViewer";
-
 import espresso from "@/assets/fomup-espresso-transparent.png";
 import matcha from "@/assets/fomup-matcha-transparent.png";
 import blueberry from "@/assets/fomup-blueberry-transparent.png";
@@ -44,9 +42,8 @@ export const Route = createFileRoute("/")({
   component: PitchDeck,
 });
 
-const TOTAL_SLIDES = 18;
+const TOTAL_SLIDES = 17;
 const DARK_SLIDES = new Set([7, 9]);
-const MOCKUP_SLIDE = 12;
 // The range photo carries its own FOMUP lockup, so the fixed one is dropped
 // there on phones, where the two would otherwise sit on top of each other.
 const BARE_SLIDES = new Set([11]);
@@ -303,12 +300,6 @@ function PitchDeck() {
       className={`deck${DARK_SLIDES.has(active) ? " deck-inverted" : ""}${BARE_SLIDES.has(active) ? " deck-bare" : ""}`}
       aria-label="FOMUP pitch deck"
       onTouchStart={(event) => {
-        // A drag inside the 3D viewer turns the bottle. Letting it also count as
-        // a swipe would send the deck to the next slide mid-rotation.
-        if ((event.target as HTMLElement).closest(".viewer-stage")) {
-          touchStart.current = null;
-          return;
-        }
         touchStart.current = event.touches[0]?.clientX ?? null;
       }}
       onTouchEnd={(event) => {
@@ -502,17 +493,6 @@ function PitchDeck() {
               </p>
             </figcaption>
           </figure>
-        </Slide>
-
-        <Slide className="mockup-slide">
-          <div className="mockup-copy">
-            <p className="eyebrow">The bottle</p>
-            <h1 className="section-headline">Turn it. Open it. Look closer.</h1>
-          </div>
-          <BottleViewer active={active === MOCKUP_SLIDE} />
-          <p className="mockup-note">
-            Concept model. Bottle, cap and dispensing system currently in development.
-          </p>
         </Slide>
 
         <Slide className="audience-slide">
