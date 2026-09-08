@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Building2, CalendarHeart, Martini, Music2 } from "lucide-react";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
+import { BottleViewer } from "@/components/BottleViewer";
+
 import pinacolada from "@/assets/fomup-pinacolada.png";
 import margarita from "@/assets/fomup-margarita.png";
 import passion from "@/assets/fomup-passion.png";
@@ -43,7 +45,8 @@ export const Route = createFileRoute("/")({
   component: PitchDeck,
 });
 
-const TOTAL_SLIDES = 20;
+const TOTAL_SLIDES = 21;
+const MODEL_SLIDE = 15;
 const DARK_SLIDES = new Set([13]);
 // The range photo carries its own FOMUP lockup, so the fixed one is dropped
 // there on phones, where the two would otherwise sit on top of each other.
@@ -316,6 +319,12 @@ function PitchDeck() {
       className={`deck${DARK_SLIDES.has(active) ? " deck-inverted" : ""}${BARE_SLIDES.has(active) ? " deck-bare" : ""}`}
       aria-label="FOMUP pitch deck"
       onTouchStart={(event) => {
+        // A drag inside the 3D viewer turns the can. Letting it also count as a
+        // swipe would send the deck to the next slide mid-rotation.
+        if ((event.target as HTMLElement).closest(".viewer-stage")) {
+          touchStart.current = null;
+          return;
+        }
         touchStart.current = event.touches[0]?.clientX ?? null;
       }}
       onTouchEnd={(event) => {
@@ -568,6 +577,18 @@ function PitchDeck() {
               </p>
             </figcaption>
           </figure>
+        </Slide>
+
+        <Slide className="model-slide">
+          <div className="model-copy">
+            <p className="eyebrow">The can, up close</p>
+            <h1 className="section-headline">Turn it around.</h1>
+            <p className="model-sub">
+              The Margarita reference, modelled from the production drawings. Drag to turn it,
+              scroll or pinch to zoom.
+            </p>
+          </div>
+          <BottleViewer active={active === MODEL_SLIDE} />
         </Slide>
 
         <Slide className="audience-slide">
