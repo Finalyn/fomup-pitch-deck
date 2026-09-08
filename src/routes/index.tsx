@@ -43,11 +43,11 @@ export const Route = createFileRoute("/")({
   component: PitchDeck,
 });
 
-const TOTAL_SLIDES = 18;
-const DARK_SLIDES = new Set([11]);
+const TOTAL_SLIDES = 19;
+const DARK_SLIDES = new Set([12]);
 // The range photo carries its own FOMUP lockup, so the fixed one is dropped
 // there on phones, where the two would otherwise sit on top of each other.
-const BARE_SLIDES = new Set([12]);
+const BARE_SLIDES = new Set([13]);
 const IDEA_SLIDE = 1;
 
 function Slide({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -73,6 +73,21 @@ function ProductImage({
     </div>
   );
 }
+
+const markets = [
+  {
+    name: "Wellness",
+    line: "Clean drinks, but usually dull ones. FOMUP brings no alcohol and no added sugar without the diet tone.",
+  },
+  {
+    name: "Mocktails",
+    line: "Fun drinks, but flat liquid in a can like everyone else's. FOMUP brings the occasion and the theatre.",
+  },
+  {
+    name: "Foam",
+    line: "The one thing neither of them offers. It is the format, not the recipe, that makes the difference.",
+  },
+] as const;
 
 const routes = [
   {
@@ -366,6 +381,7 @@ function PitchDeck() {
             src={shot}
             alt="Four FOMUP cans, each beside its cap filled with foam"
           />
+          <p className="format-cta">Made to be filmed, and passed around the table.</p>
         </Slide>
 
         <Slide className="balance-slide">
@@ -395,9 +411,22 @@ function PitchDeck() {
           </div>
         </Slide>
 
+        <Slide className="markets-slide">
+          <p className="eyebrow">Where it sits</p>
+          <h1 className="section-headline">Two markets, and foam in between.</h1>
+          <div className="markets-grid">
+            {markets.map(({ name, line }) => (
+              <article key={name}>
+                <h2>{name}</h2>
+                <p>{line}</p>
+              </article>
+            ))}
+          </div>
+        </Slide>
+
         <Slide className="routes-slide">
           <p className="eyebrow">Go to market</p>
-          <h1 className="section-headline">One product. Two markets.</h1>
+          <h1 className="section-headline">Two ways to reach people.</h1>
           <div className="routes-grid">
             {routes.map(({ number, name, line, points }) => (
               <article key={number}>
