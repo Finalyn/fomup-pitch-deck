@@ -100,6 +100,13 @@ button { color: inherit; }
 .markets-grid p { margin: 0; font-size: clamp(.8rem, 1.15vw, 1.05rem); line-height: 1.35; opacity: .7; }
 .shot-slide .format-cta { align-self: center; margin-top: clamp(.5rem, 2vh, 1.25rem); }
 
+/* The clip is portrait, 464 by 832, so it takes a column of its own beside the
+   text rather than a band underneath it. */
+.demo-slide .slide-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); grid-template-rows: minmax(0, 1fr); column-gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding-top: clamp(1.3rem, 5vh, 4rem); }
+.demo-sub { max-width: 40ch; margin: .5rem 0 0; font-size: clamp(.9rem, 1.5vw, 1.3rem); line-height: 1.3; opacity: .8; }
+.demo-stage { min-height: 0; height: 100%; display: grid; place-items: center; }
+.demo-stage video { display: block; width: auto; height: auto; max-width: 100%; max-height: 74vh; max-height: 74dvh; border: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent); }
+
 .balance-slide .slide-inner { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(1.3rem, 5vh, 4rem); }
 .balance-grid { flex: 1; min-height: 0; width: 100%; margin-top: clamp(1rem, 3.5vh, 2.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); align-content: center; }
 .balance-grid article { min-width: 0; }
@@ -300,6 +307,10 @@ button { color: inherit; }
   .trend-list p { font-size: .8rem; }
   .shot-sub { font-size: .88rem; }
   .shot-image { margin-top: .75rem; }
+  .demo-slide .slide-inner { display: flex; flex-direction: column; align-items: flex-start; }
+  .demo-sub { font-size: .88rem; }
+  .demo-stage { width: 100%; flex: 1; margin-top: .75rem; }
+  .demo-stage video { max-height: 58vh; max-height: 58dvh; }
   .markets-grid { grid-template-columns: 1fr; gap: 1.1rem; }
   .markets-grid h2 { font-size: clamp(1.3rem, 7vw, 2rem); }
   .markets-grid p { font-size: .8rem; }

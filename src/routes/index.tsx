@@ -43,11 +43,11 @@ export const Route = createFileRoute("/")({
   component: PitchDeck,
 });
 
-const TOTAL_SLIDES = 19;
-const DARK_SLIDES = new Set([12]);
+const TOTAL_SLIDES = 20;
+const DARK_SLIDES = new Set([13]);
 // The range photo carries its own FOMUP lockup, so the fixed one is dropped
 // there on phones, where the two would otherwise sit on top of each other.
-const BARE_SLIDES = new Set([13]);
+const BARE_SLIDES = new Set([14]);
 const IDEA_SLIDE = 1;
 
 function Slide({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -382,6 +382,28 @@ function PitchDeck() {
             alt="Four FOMUP cans, each beside its cap filled with foam"
           />
           <p className="format-cta">Made to be filmed, and passed around the table.</p>
+        </Slide>
+
+        <Slide className="demo-slide">
+          <div className="demo-copy">
+            <p className="eyebrow">Margarita</p>
+            <h1 className="section-headline">Three seconds, start to finish.</h1>
+            <p className="demo-sub">
+              A Margarita foam shot poured from the can into its own cap. No bartender, no
+              equipment, nothing to measure.
+            </p>
+          </div>
+          <div className="demo-stage">
+            <video
+              src={`${import.meta.env.BASE_URL}fomup-margarita-demo.mp4`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+            />
+          </div>
         </Slide>
 
         <Slide className="balance-slide">
