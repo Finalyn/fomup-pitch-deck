@@ -539,11 +539,10 @@ function PitchDeck() {
               <p className="eyebrow">The design</p>
               <h2>Made to stand out.</h2>
               <p className="lineup-note">
-                A distinctive aluminium bottle that combines premium design with playful energy,
-                created to be noticed, shared and remembered.
+                Premium design with playful energy, built to be noticed and shared.
               </p>
               <p className="lineup-note lineup-disclaimer">
-                Concept visual. Can, cap and dispensing system currently in development.
+                Concept visual. Can and cap in development.
               </p>
             </figcaption>
           </figure>
