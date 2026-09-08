@@ -2,18 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Building2, CalendarHeart, Martini, Music2 } from "lucide-react";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-import espresso from "@/assets/fomup-espresso-transparent.png";
-import matcha from "@/assets/fomup-matcha-transparent.png";
-import blueberry from "@/assets/fomup-blueberry-transparent.png";
-import pinacolada from "@/assets/fomup-pinacolada-transparent.png";
+import pinacolada from "@/assets/fomup-pinacolada.png";
+import margarita from "@/assets/fomup-margarita.png";
+import passion from "@/assets/fomup-passion.png";
+import blueberry from "@/assets/fomup-blueberry.png";
 import lineup from "@/assets/fomup-lineup.png";
+import shot from "@/assets/fomup-shot.png";
 
 // Social scrapers do not resolve relative paths, so the share image needs an
 // absolute URL. Update this if the deck moves to another domain.
 const SITE_URL = "https://finalyn.github.io/fomup-pitch-deck/";
 const SHARE_IMAGE = `${SITE_URL}og-image.jpg`;
 const SHARE_DESCRIPTION =
-  "A Swiss-born innovation creating an entirely new foam-drink category, with alcoholic, alcohol-free and wellness collections.";
+  "Foam shots with no alcohol, no added sugar and collagen. Flip the cap, press, share.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/")({
       { title: "FOMUP, Pitch Deck" },
       { name: "description", content: SHARE_DESCRIPTION },
       { property: "og:site_name", content: "FOMUP" },
-      { property: "og:title", content: "FOMUP, Foam. Reimagined." },
+      { property: "og:title", content: "FOMUP, Feel the good foam." },
       { property: "og:description", content: SHARE_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
@@ -31,10 +32,10 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "675" },
       {
         property: "og:image:alt",
-        content: "The four FOMUP flavours beside four glasses of foam",
+        content: "The four FOMUP cans: Pina Colada, Margarita, Passion Mango and Blueberry Mint",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "FOMUP, Foam. Reimagined." },
+      { name: "twitter:title", content: "FOMUP, Feel the good foam." },
       { name: "twitter:description", content: SHARE_DESCRIPTION },
       { name: "twitter:image", content: SHARE_IMAGE },
     ],
@@ -42,11 +43,11 @@ export const Route = createFileRoute("/")({
   component: PitchDeck,
 });
 
-const TOTAL_SLIDES = 17;
-const DARK_SLIDES = new Set([7, 9]);
+const TOTAL_SLIDES = 18;
+const DARK_SLIDES = new Set([11]);
 // The range photo carries its own FOMUP lockup, so the fixed one is dropped
 // there on phones, where the two would otherwise sit on top of each other.
-const BARE_SLIDES = new Set([11]);
+const BARE_SLIDES = new Set([12]);
 const IDEA_SLIDE = 1;
 
 function Slide({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -79,9 +80,9 @@ const routes = [
     name: "Consumer",
     line: "A new drinking experience, ready whenever you are.",
     points: [
-      "Retail stores and e-commerce",
-      "Alcoholic and alcohol-free varieties",
-      "Designed for parties, gifting and social moments",
+      "Retail shelves and direct to consumer",
+      "No alcohol, no added sugar, collagen across the range",
+      "Made for parties, gifting and social moments",
     ],
   },
   {
@@ -97,75 +98,75 @@ const routes = [
 ] as const;
 
 const homeSteps = [
-  { number: "01", title: "Choose it", note: "Pick your flavor" },
-  { number: "02", title: "Chill it", note: "Keep refrigerated" },
-  { number: "03", title: "Shake it", note: "Shake for a few seconds" },
-  { number: "04", title: "Press & serve", note: "Create instant foam in your glass" },
+  { number: "01", title: "Chill it", note: "Keep the can refrigerated" },
+  { number: "02", title: "Flip the cap", note: "The cap is the glass" },
+  { number: "03", title: "Press", note: "The foam rises and fills the shot" },
+  { number: "04", title: "Share it", note: "Around ten shots per can" },
 ] as const;
 
 const serveSteps = [
-  { number: "01", title: "Stock it", note: "Choose your flavors" },
-  { number: "02", title: "Chill it", note: "Keep bottles refrigerated" },
-  { number: "03", title: "Shake it", note: "Ready in seconds" },
-  { number: "04", title: "Press & serve", note: "Create the wow effect every time" },
+  { number: "01", title: "Stock it", note: "Cans on the shelf, no equipment" },
+  { number: "02", title: "Chill it", note: "Straight into the fridge" },
+  { number: "03", title: "Press", note: "Three seconds, no skill" },
+  { number: "04", title: "Serve it", note: "The same shot every time" },
 ] as const;
 
 const flavors = [
   {
-    key: "espresso",
-    name: "Espresso Martini",
-    accent: "oklch(.35 .07 55)",
-    collection: "The cocktail collection",
-    note: "Bold espresso. Velvety foam. An unforgettable finish.",
-    tagline: "A cocktail icon, completely reimagined.",
-    src: espresso,
-  },
-  {
     key: "pinacolada",
     name: "Piña Colada",
     accent: "oklch(.62 .13 78)",
-    collection: "The wellness collection",
-    note: "Juicy pineapple. Velvety coconut foam. A refreshing tropical finish.",
-    tagline: "A feel-good escape, completely reimagined.",
+    role: "The hero",
+    note: "Pineapple and coconut. The most indulgent texture in the range.",
+    occasion: "Party, pool, summer, events.",
     src: pinacolada,
   },
   {
-    key: "blueberry",
-    name: "Blueberry",
-    accent: "oklch(.45 .22 295)",
-    collection: "The fruit collection",
-    note: "Juicy berries. Velvety foam. A bright, refreshing finish.",
-    tagline: "Pure fruit pleasure, completely reimagined.",
-    src: blueberry,
+    key: "margarita",
+    name: "Margarita",
+    accent: "oklch(.5 .14 140)",
+    role: "The tart one",
+    note: "Lime and salt. The closest thing here to cocktail codes.",
+    occasion: "Evening, aperitif, events.",
+    src: margarita,
   },
   {
-    key: "matcha",
-    name: "Matcha Coconut",
-    accent: "oklch(.5 .12 140)",
-    collection: "The wellness collection",
-    note: "Vibrant matcha. Velvety coconut foam. Naturally uplifting.",
-    tagline: "Your daily ritual, completely reimagined.",
-    src: matcha,
+    key: "passion",
+    name: "Passion Mango",
+    accent: "oklch(.58 .18 42)",
+    role: "The tropical one",
+    note: "The most aromatic of the four, and the one that melts longest.",
+    occasion: "Afternoon, patio, sharing.",
+    src: passion,
+  },
+  {
+    key: "blueberry",
+    name: "Blueberry Mint",
+    accent: "oklch(.45 .16 264)",
+    role: "The fresh one",
+    note: "Berries and mint. Maximum contrast with the hero.",
+    occasion: "Everyday, retail, snacking.",
+    src: blueberry,
   },
 ] as const;
 
 const keywords = [
+  "FOAM SHOTS",
+  "NO ALCOHOL",
+  "NO SUGAR",
+  "COLLAGEN",
+  "TEXTURE",
   "SENSORIAL",
-  "TEXTURAL",
   "SHAREABLE",
   "UNFORGETTABLE",
   "HEALTHY",
   "EXPERIENCE",
   "PLAYFUL",
-  "IMMERSIVE",
   "SURPRISING",
   "IRRESISTIBLE",
   "PREMIUM",
-  "ICONIC",
   "VIRAL",
-  "BOLD",
-  "READY TO SERVE",
-  "BAR-READY",
+  "READY IN SECONDS",
 ] as const;
 
 const audiences = [
@@ -318,7 +319,7 @@ function PitchDeck() {
           <div className="title-mark" aria-label="FOMUP">
             FOMUP
           </div>
-          <p className="title-tagline">Drink the foam.</p>
+          <p className="title-tagline">Feel the good foam.</p>
           <p className="corner-note">Pitch deck</p>
           <p className="corner-location">Swiss-made / USA launch</p>
         </Slide>
@@ -330,15 +331,15 @@ function PitchDeck() {
             </p>
             <h1>A drink you&apos;ve never experienced before.</h1>
             <p className="body-copy">
-              A rich, aerated foam that transforms every flavor into an entirely new drinking
-              experience.
+              A drink consumed entirely as foam. No alcohol, no added sugar, collagen across the
+              range.
             </p>
           </div>
           <div className="idea-stage">
             <ProductImage
               key={flavors[ideaStep]?.key}
-              src={flavors[ideaStep]?.src ?? espresso}
-              alt={`FOMUP ${flavors[ideaStep]?.name ?? "Espresso Martini"}`}
+              src={flavors[ideaStep]?.src ?? pinacolada}
+              alt={`FOMUP ${flavors[ideaStep]?.name ?? "Piña Colada"}`}
               className="idea-product"
             />
             <p className="idea-flavor" key={`name-${flavors[ideaStep]?.key}`}>
@@ -351,22 +352,46 @@ function PitchDeck() {
             </div>
           </div>
         </Slide>
-        <Slide className="video-slide">
-          <div className="video-copy">
-            <h1 className="section-headline">Flavor you can feel.</h1>
-            <p className="video-sub">
-              A smooth, aerated drink that turns every sip into a completely new sensory experience.
+        <Slide className="shot-slide">
+          <div className="shot-copy">
+            <p className="eyebrow">The gesture</p>
+            <h1 className="section-headline">The cap is the glass.</h1>
+            <p className="shot-sub">
+              Flip the cap, press the head, the foam rises and fills the shot. Three seconds, no
+              equipment, no skill, around ten shots per can.
             </p>
           </div>
-          <div className="video-frame">
-            <video
-              src={`${import.meta.env.BASE_URL}fomup-demo-video.mp4`}
-              controls
-              playsInline
-              muted
-              loop
-              preload="metadata"
-            />
+          <img
+            className="shot-image"
+            src={shot}
+            alt="Four FOMUP cans, each beside its cap filled with foam"
+          />
+        </Slide>
+
+        <Slide className="balance-slide">
+          <p className="eyebrow">The positioning</p>
+          <h1 className="section-headline">Healthy and fun, at the same time.</h1>
+          <div className="balance-grid">
+            <article>
+              <h2>The health side</h2>
+              <ul>
+                <li>No alcohol, in any reference</li>
+                <li>No added sugar</li>
+                <li>A short, readable ingredient list</li>
+                <li>A controlled portion, about 2 fl oz per serve</li>
+                <li>Collagen across the whole range</li>
+              </ul>
+            </article>
+            <article>
+              <h2>The pleasure side</h2>
+              <ul>
+                <li>A liquid foam that melts in the mouth</li>
+                <li>A serving gesture that films itself in three seconds</li>
+                <li>Indulgent flavors, not compromise flavors</li>
+                <li>An object that gets shared around the table</li>
+                <li>A brand that does not apologise for being alcohol-free</li>
+              </ul>
+            </article>
           </div>
         </Slide>
 
@@ -451,7 +476,7 @@ function PitchDeck() {
         {flavors.map((flavor) => (
           <Slide className={`flavor-slide flavor-${flavor.key}`} key={flavor.key}>
             <header className="flavor-head">
-              <p className="eyebrow">{flavor.collection}</p>
+              <p className="eyebrow">{flavor.role}</p>
             </header>
             <div className="flavor-stage">
               <img src={flavor.src} alt={`FOMUP ${flavor.name}`} draggable={false} />
@@ -459,8 +484,8 @@ function PitchDeck() {
             <footer className="flavor-foot">
               <h1>{flavor.name}</h1>
               <p>{flavor.note}</p>
-              <p className="flavor-tagline">{flavor.tagline}</p>
-              <small>250 ml</small>
+              <p className="flavor-tagline">{flavor.occasion}</p>
+              <small>250 ml / 8.5 fl oz</small>
             </footer>
           </Slide>
         ))}
@@ -478,7 +503,7 @@ function PitchDeck() {
             <img
               className="lineup-image"
               src={lineup}
-              alt="The four FOMUP flavours, Pinacolada, Espresso Martini, Matcha Coconut and Blueberry, each beside a glass of foam"
+              alt="The four FOMUP cans: Piña Colada, Margarita, Passion Mango and Blueberry Mint"
               draggable={false}
             />
             <figcaption className="lineup-caption">
@@ -489,7 +514,7 @@ function PitchDeck() {
                 created to be noticed, shared and remembered.
               </p>
               <p className="lineup-note lineup-disclaimer">
-                Concept visual. Bottle, cap and dispensing system currently in development.
+                Concept visual. Can, cap and dispensing system currently in development.
               </p>
             </figcaption>
           </figure>
@@ -558,18 +583,15 @@ function PitchDeck() {
         <Slide className="contact-slide">
           <p className="eyebrow">Let&apos;s create what&apos;s next</p>
           <h1>
-            Join the foam
-            <br />
-            revolution.
+            More than a drink,
+            <br />a healthy celebration.
           </h1>
           <p className="contact-line">
-            FOMUP is a Swiss-born innovation designed for the US and European markets, creating an
-            entirely new foam-drink category with alcoholic, alcohol-free and wellness
-            possibilities.
+            FOMUP is a Swiss-born innovation built for the US and European markets: an alcohol-free
+            foam shot, with no added sugar and collagen across the range.
           </p>
           <p className="contact-line contact-ask">
-            We are seeking strategic partners across investment, formulation, manufacturing and
-            distribution.
+            Ask us for a tasting, a sample or the full range.
           </p>
           <div className="contact-details">
             <a className="email-link" href="mailto:fomup.drinks@gmail.com">
@@ -579,7 +601,7 @@ function PitchDeck() {
               className="deck-button"
               href="mailto:fomup.drinks@gmail.com?subject=FOMUP%20pitch%20deck"
             >
-              Explore the opportunity <ArrowRight />
+              Taste it <ArrowRight />
             </a>
           </div>
           <div className="contact-wordmark" aria-hidden="true">
