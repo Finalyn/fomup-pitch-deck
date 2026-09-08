@@ -581,11 +581,11 @@ function PitchDeck() {
 
         <Slide className="model-slide">
           <div className="model-copy">
-            <p className="eyebrow">The can, up close</p>
+            <p className="eyebrow">3D model</p>
             <h1 className="section-headline">Turn it around.</h1>
             <p className="model-sub">
-              The Margarita reference, modelled from the production drawings. Drag to turn it,
-              scroll or pinch to zoom.
+              The Margarita reference in 3D, modelled from the production drawings. Drag to turn it,
+              scroll or pinch to zoom, and take the cap off.
             </p>
           </div>
           <BottleViewer active={active === MODEL_SLIDE} />

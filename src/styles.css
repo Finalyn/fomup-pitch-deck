@@ -110,7 +110,10 @@ button { color: inherit; }
 .model-slide .slide-inner { display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(1.3rem, 5vh, 4rem); padding-bottom: clamp(3.5rem, 9vh, 6rem); }
 .model-copy { width: 100%; }
 .model-sub { max-width: 48ch; margin: .5rem 0 0; font-size: clamp(.85rem, 1.35vw, 1.15rem); line-height: 1.3; opacity: .75; }
-.viewer-stage { flex: 1; min-height: 0; width: 100%; margin-top: clamp(.75rem, 2.5vh, 1.75rem); position: relative; display: grid; place-items: center; border: 1px solid color-mix(in oklch, var(--foreground) 14%, transparent); overflow: hidden; }
+.viewer { flex: 1; min-height: 0; width: 100%; margin-top: clamp(.75rem, 2.5vh, 1.75rem); display: flex; flex-direction: column; align-items: center; gap: clamp(.6rem, 2vh, 1.1rem); }
+.viewer-stage { flex: 1; min-height: 0; width: 100%; position: relative; display: grid; place-items: center; border: 1px solid color-mix(in oklch, var(--foreground) 14%, transparent); overflow: hidden; }
+.viewer-button { flex: 0 0 auto; padding: .6rem .95rem; border: 2px solid var(--foreground); background: var(--foreground); color: var(--background); font-weight: 800; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.viewer-button:disabled { opacity: .3; cursor: default; }
 .viewer-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .viewer-stage canvas:active { cursor: grabbing; }
 .viewer-status { margin: 0; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .4; }
@@ -320,6 +323,7 @@ button { color: inherit; }
   .demo-stage { width: 100%; flex: 1; margin-top: .75rem; }
   .demo-stage video { max-height: 58vh; max-height: 58dvh; }
   .model-sub { font-size: .85rem; }
+  .viewer-button { font-size: .62rem; padding: .55rem .8rem; }
   .markets-grid { grid-template-columns: 1fr; gap: 1.1rem; }
   .markets-grid h2 { font-size: clamp(1.3rem, 7vw, 2rem); }
   .markets-grid p { font-size: .8rem; }

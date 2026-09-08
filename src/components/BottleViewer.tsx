@@ -4,9 +4,17 @@ import { useEffect, useRef, useState } from "react";
 // nothing is fetched until the slide is actually reached.
 type Props = { active: boolean };
 
+// GLTFLoader renames every node as it loads: whitespace becomes underscores and
+// a few characters are dropped. A name written the way Blender shows it matches
+// nothing once loaded, so both sides go through the same transform.
+const slug = (name: string) => name.replace(/\s/g, "_").replace(/[[\].:/]/g, "");
+const CAP_NODE = slug("Capuchon amovible | gobelet vert transparent");
+
 export function BottleViewer({ active }: Props) {
   const holder = useRef<HTMLDivElement | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">("idle");
+  const [capOn, setCapOn] = useState(true);
+  const capRef = useRef<((on: boolean) => void) | null>(null);
   // Latches on the first visit and never goes back. Setting status inside the
   // effect while listing it as a dependency would retrigger the effect and let
   // the cleanup tear the renderer down before the model finished loading.
@@ -67,6 +75,16 @@ export function BottleViewer({ active }: Props) {
           if (disposed) return;
           const model = gltf.scene;
           model.updateWorldMatrix(true, true);
+          // Matched by prefix: the loader appends a counter to names that
+          // sanitise to the same string. The marking is a child of the cap, so
+          // hiding the one takes the other with it.
+          let cap: InstanceType<typeof THREE.Object3D> | undefined;
+          model.traverse((child) => {
+            if (!cap && child.name.startsWith(CAP_NODE)) cap = child;
+          });
+          capRef.current = (on) => {
+            if (cap) cap.visible = on;
+          };
           const box = new THREE.Box3().setFromObject(model);
           const size = box.getSize(new THREE.Vector3());
           model.position.sub(box.getCenter(new THREE.Vector3()));
@@ -126,12 +144,26 @@ export function BottleViewer({ active }: Props) {
   }, [armed]);
 
   return (
-    <div className="viewer-stage" ref={holder} data-status={status}>
-      {status !== "ready" && (
-        <p className="viewer-status">
-          {status === "failed" ? "3D unavailable on this device" : "Loading the can"}
-        </p>
-      )}
+    <div className="viewer">
+      <div className="viewer-stage" ref={holder} data-status={status}>
+        {status !== "ready" && (
+          <p className="viewer-status">
+            {status === "failed" ? "3D unavailable on this device" : "Loading the can"}
+          </p>
+        )}
+      </div>
+      <button
+        type="button"
+        className="viewer-button"
+        disabled={status !== "ready"}
+        onClick={() => {
+          const next = !capOn;
+          setCapOn(next);
+          capRef.current?.(next);
+        }}
+      >
+        {capOn ? "Remove the cap" : "Put the cap back"}
+      </button>
     </div>
   );
 }
