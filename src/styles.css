@@ -390,3 +390,35 @@ button { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* Confidentiality gate, consent banner and copy deterrence ------------------ */
+
+.gate, .shot-notice { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: clamp(1.25rem, 5vw, 3rem); background: var(--foreground); color: var(--background); }
+.shot-notice { z-index: 250; text-align: center; cursor: pointer; }
+.gate-panel { width: min(34rem, 100%); }
+.shot-panel { max-width: 34rem; }
+.gate-mark { margin: 0; font-family: var(--font-display); font-size: clamp(1rem, 1.6vw, 1.3rem); letter-spacing: -.03em; }
+.gate-title, .shot-title { margin: clamp(.9rem, 3.5vh, 2rem) 0 0; font-family: var(--font-display); font-size: clamp(2rem, 5.5vw, 3.8rem); line-height: .9; letter-spacing: -.055em; }
+.gate-line { margin: 1rem 0 0; font-size: clamp(.85rem, 1.15vw, 1rem); line-height: 1.45; opacity: .78; }
+.gate-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: clamp(1.25rem, 4vh, 2rem); }
+.gate-check { display: flex; align-items: center; gap: .6rem; font-size: .85rem; line-height: 1.3; cursor: pointer; }
+.gate-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--background); cursor: pointer; }
+.gate-enter { display: inline-flex; align-items: center; padding: .8rem 1.1rem; border: 2px solid var(--background); background: var(--background); color: var(--foreground); font: inherit; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 200ms ease, color 200ms ease; }
+.gate-enter:disabled { opacity: .35; cursor: not-allowed; }
+.gate-enter:not(:disabled):hover, .gate-enter:not(:disabled):focus-visible { background: transparent; color: var(--background); }
+.shot-cta { margin-top: clamp(1.25rem, 3vh, 2rem); }
+
+.consent { position: fixed; z-index: 150; left: 50%; bottom: clamp(.75rem, 2.5vh, 1.5rem); transform: translateX(-50%); width: min(42rem, calc(100% - 1.5rem)); display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; padding: .9rem 1.1rem; background: var(--foreground); color: var(--background); box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .25); }
+.consent-line { flex: 1 1 18rem; margin: 0; font-size: .78rem; line-height: 1.35; opacity: .8; }
+.consent-actions { display: flex; gap: .5rem; margin-left: auto; }
+/* Both answers are the same size and weight: a decline that is harder to find
+   than an accept is not consent. */
+.consent-button { padding: .55rem .9rem; border: 1.5px solid var(--background); background: transparent; color: var(--background); font: inherit; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.consent-button.is-primary { background: var(--background); color: var(--foreground); }
+
+/* Deterrence only. A visitor who opens the network tab still has the file. */
+img, video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+/* The deck behind is blurred too, so a capture taken a beat later comes back
+   unusable rather than merely annotated. */
+body.is-shielded .deck { filter: blur(20px); }
+html.is-locked .deck { visibility: hidden; }
+html.is-locked body { overflow: hidden; }

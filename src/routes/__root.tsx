@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { Protection } from "@/components/Protection";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -110,9 +112,18 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Runs before first paint: without it the deck renders, then the gate
+            drops over it a frame later and the content has already been seen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(!localStorage.getItem("fomup.deck.nda.v1"))document.documentElement.classList.add("is-locked")}catch(e){document.documentElement.classList.add("is-locked")}',
+          }}
+        />
       </head>
       <body>
         {children}
+        <Protection />
         <Scripts />
       </body>
     </html>
