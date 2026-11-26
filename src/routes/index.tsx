@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Building2, CalendarHeart, Martini, Music2 } from
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { BottleViewer } from "@/components/BottleViewer";
+import { LocaleSwitch } from "@/components/LocaleSwitch";
+import { Lines, plain, useContent } from "@/content";
 
 import pinacolada from "@/assets/fomup-pinacolada.png";
 import margarita from "@/assets/fomup-margarita.png";
@@ -77,199 +79,20 @@ function ProductImage({
   );
 }
 
-const markets = [
-  {
-    name: "Wellness",
-    line: "Clean drinks, but usually dull ones. FOMUP brings no alcohol and no added sugar without the diet tone.",
-  },
-  {
-    name: "Mocktails",
-    line: "Fun drinks, but flat liquid in a can like everyone else's. FOMUP brings the occasion and the theatre.",
-  },
-  {
-    name: "Foam",
-    line: "The one thing neither of them offers. It is the format, not the recipe, that makes the difference.",
-  },
-] as const;
-
-const routes = [
-  {
-    number: "01",
-    name: "Consumer",
-    line: "A new drinking experience, ready whenever you are.",
-    points: [
-      "Retail shelves and direct to consumer",
-      "No alcohol, no added sugar, collagen across the range",
-      "Made for parties, gifting and social moments",
-    ],
-  },
-  {
-    number: "02",
-    name: "Hospitality",
-    line: "Instant wow, served effortlessly.",
-    points: [
-      "Bars, hotels, clubs, festivals and private events",
-      "Fast, consistent service with no special equipment",
-      "Custom flavors and private-label opportunities",
-    ],
-  },
-] as const;
-
-const homeSteps = [
-  { number: "01", title: "Chill it", note: "Keep the can refrigerated" },
-  { number: "02", title: "Flip the cap", note: "The cap is the glass" },
-  { number: "03", title: "Press", note: "The foam rises and fills the shot" },
-  { number: "04", title: "Share it", note: "Around ten shots per can" },
-] as const;
-
-const serveSteps = [
-  { number: "01", title: "Stock it", note: "Cans on the shelf, no equipment" },
-  { number: "02", title: "Chill it", note: "Straight into the fridge" },
-  { number: "03", title: "Press", note: "Three seconds, no skill" },
-  { number: "04", title: "Serve it", note: "The same shot every time" },
-] as const;
-
+// What does not change between editions: the artwork and the colour of each
+// can. The words live in src/content, one file per language.
 const flavors = [
-  {
-    key: "pinacolada",
-    name: "Piña Colada",
-    accent: "oklch(.62 .13 78)",
-    role: "The hero",
-    note: "Pineapple and coconut. The most indulgent texture in the range.",
-    occasion: "Party, pool, summer, events.",
-    src: pinacolada,
-  },
-  {
-    key: "margarita",
-    name: "Margarita",
-    accent: "oklch(.5 .14 140)",
-    role: "The tart one",
-    note: "Lime and salt. The closest thing here to cocktail codes.",
-    occasion: "Evening, aperitif, events.",
-    src: margarita,
-  },
-  {
-    key: "passion",
-    name: "Passion Mango",
-    accent: "oklch(.58 .18 42)",
-    role: "The tropical one",
-    note: "The most aromatic of the four, and the one that melts longest.",
-    occasion: "Afternoon, patio, sharing.",
-    src: passion,
-  },
-  {
-    key: "blueberry",
-    name: "Blueberry Mint",
-    accent: "oklch(.45 .16 264)",
-    role: "The fresh one",
-    note: "Berries and mint. Maximum contrast with the hero.",
-    occasion: "Everyday, retail, snacking.",
-    src: blueberry,
-  },
+  { key: "pinacolada", accent: "oklch(.62 .13 78)", src: pinacolada },
+  { key: "margarita", accent: "oklch(.5 .14 140)", src: margarita },
+  { key: "passion", accent: "oklch(.58 .18 42)", src: passion },
+  { key: "blueberry", accent: "oklch(.45 .16 264)", src: blueberry },
 ] as const;
 
-const keywords = [
-  "FOAM SHOTS",
-  "NO ALCOHOL",
-  "NO SUGAR",
-  "COLLAGEN",
-  "TEXTURE",
-  "SENSORIAL",
-  "SHAREABLE",
-  "UNFORGETTABLE",
-  "HEALTHY",
-  "EXPERIENCE",
-  "PLAYFUL",
-  "SURPRISING",
-  "IRRESISTIBLE",
-  "PREMIUM",
-  "VIRAL",
-  "READY IN SECONDS",
-] as const;
-
-const audiences = [
-  {
-    label: "Bars & restaurants",
-    note: "A distinctive signature serve, ready in seconds",
-    Icon: Martini,
-  },
-  {
-    label: "Hotels & venues",
-    note: "A premium experience with effortless preparation",
-    Icon: Building2,
-  },
-  {
-    label: "Nightlife & festivals",
-    note: "Fast, consistent service with maximum visual impact",
-    Icon: Music2,
-  },
-  {
-    label: "Private events",
-    note: "An unexpected moment guests photograph, share and remember",
-    Icon: CalendarHeart,
-  },
-] as const;
-
-const trends = [
-  {
-    title: "Less alcohol",
-    note: "Consumers are moderating their alcohol intake without giving up social experiences.",
-  },
-  {
-    title: "Better choices",
-    note: "Demand is growing for lower-sugar, functional and alcohol-free alternatives.",
-  },
-  {
-    title: "More experience",
-    note: "Taste is no longer enough. Today's drinks must feel new, look exciting and be worth sharing.",
-  },
-];
-
-const audienceTiers = [
-  {
-    rank: "Emerging audience",
-    range: "Under 21",
-    who: "Gen Z",
-    collections: "Alcohol-free, fruit and wellness collections",
-  },
-  {
-    rank: "Primary audience",
-    range: "21 to 35",
-    who: "Gen Z and young millennials",
-    collections: "Alcoholic, alcohol-free and wellness collections",
-  },
-  {
-    rank: "Secondary audience",
-    range: "35 and over",
-    who: "Experience-seeking consumers",
-    collections: "Premium cocktails, entertaining and wellness collections",
-  },
-];
-
-const collaborations = [
-  {
-    kind: "Spirits & beverage brands",
-    note: "Co-created flavors, private-label collections and new product extensions",
-  },
-  {
-    kind: "Hotels & restaurant groups",
-    note: "Exclusive signature serves tailored to each brand or venue",
-  },
-  {
-    kind: "Festivals & entertainment",
-    note: "Branded experiences designed for high-volume service and social impact",
-  },
-  {
-    kind: "Fashion & lifestyle brands",
-    note: "Limited editions, launches and experiential activations",
-  },
-  {
-    kind: "Creators & athletes",
-    note: "Authentic collaborations connecting FOMUP with highly engaged audiences",
-  },
-];
+// Same order as audience.items in the content files.
+const audienceIcons = [Martini, Building2, Music2, CalendarHeart] as const;
 
 function PitchDeck() {
+  const t = useContent();
   const [active, setActive] = useState(0);
   // Slide 2 cycles through the four cans before it lets the deck move on.
   const [ideaStep, setIdeaStep] = useState(0);
@@ -305,6 +128,9 @@ function PitchDeck() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      // Space on the language switch presses the button. It must not also turn
+      // the page.
+      if (event.key === " " && (event.target as HTMLElement).closest?.(".locale-switch")) return;
       if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === " ") next();
       if (event.key === "ArrowLeft" || event.key === "ArrowUp") previous();
       if (event.key === "Home") goTo(0);
@@ -314,10 +140,12 @@ function PitchDeck() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [goTo, next, previous]);
 
+  const ideaFlavor = flavors[ideaStep] ?? flavors[0];
+
   return (
     <main
       className={`deck${DARK_SLIDES.has(active) ? " deck-inverted" : ""}${BARE_SLIDES.has(active) ? " deck-bare" : ""}`}
-      aria-label="FOMUP pitch deck"
+      aria-label={t.ui.deckLabel}
       onTouchStart={(event) => {
         // A drag inside the 3D viewer turns the can. Letting it also count as a
         // swipe would send the deck to the next slide mid-rotation.
@@ -343,31 +171,32 @@ function PitchDeck() {
           <div className="title-mark" aria-label="FOMUP">
             FOMUP
           </div>
-          <p className="title-tagline">Feel the good foam.</p>
-          <p className="corner-note">Pitch deck</p>
-          <p className="corner-location">Swiss-made / USA launch</p>
+          <p className="title-tagline" lang="en">
+            {t.title.tagline}
+          </p>
+          <p className="corner-note">{t.title.note}</p>
+          <p className="corner-location">{t.title.location}</p>
         </Slide>
 
         <Slide className="idea-slide">
           <div className="idea-copy">
-            <p className="eyebrow" style={{ color: flavors[ideaStep]?.accent }}>
-              The idea
+            <p className="eyebrow" style={{ color: ideaFlavor.accent }}>
+              {t.idea.eyebrow}
             </p>
-            <h1>A drink you&apos;ve never experienced before.</h1>
-            <p className="body-copy">
-              A drink consumed entirely as foam. No alcohol, no added sugar, collagen across the
-              range.
-            </p>
+            <h1>
+              <Lines text={t.idea.headline} />
+            </h1>
+            <p className="body-copy">{t.idea.body}</p>
           </div>
           <div className="idea-stage">
             <ProductImage
-              key={flavors[ideaStep]?.key}
-              src={flavors[ideaStep]?.src ?? pinacolada}
-              alt={`FOMUP ${flavors[ideaStep]?.name ?? "Piña Colada"}`}
+              key={ideaFlavor.key}
+              src={ideaFlavor.src}
+              alt={`FOMUP ${plain(t.flavors[ideaFlavor.key].name)}`}
               className="idea-product"
             />
-            <p className="idea-flavor" key={`name-${flavors[ideaStep]?.key}`}>
-              {flavors[ideaStep]?.name}
+            <p className="idea-flavor" key={`name-${ideaFlavor.key}`}>
+              {plain(t.flavors[ideaFlavor.key].name)}
             </p>
             <div className="idea-steps" aria-hidden="true">
               {flavors.map((flavor, index) => (
@@ -378,29 +207,23 @@ function PitchDeck() {
         </Slide>
         <Slide className="shot-slide">
           <div className="shot-copy">
-            <p className="eyebrow">The gesture</p>
-            <h1 className="section-headline">The cap is the glass.</h1>
-            <p className="shot-sub">
-              Flip the cap, press the head, the foam rises and fills the shot. Three seconds, no
-              equipment, no skill, around ten shots per can.
-            </p>
+            <p className="eyebrow">{t.shot.eyebrow}</p>
+            <h1 className="section-headline">
+              <Lines text={t.shot.headline} />
+            </h1>
+            <p className="shot-sub">{t.shot.sub}</p>
           </div>
-          <img
-            className="shot-image"
-            src={shot}
-            alt="Four FOMUP cans, each beside its cap filled with foam"
-          />
-          <p className="format-cta">Made to be filmed, and passed around the table.</p>
+          <img className="shot-image" src={shot} alt={t.shot.alt} />
+          <p className="format-cta">{t.shot.cta}</p>
         </Slide>
 
         <Slide className="demo-slide">
           <div className="demo-copy">
-            <p className="eyebrow">Margarita</p>
-            <h1 className="section-headline">Three seconds, start to finish.</h1>
-            <p className="demo-sub">
-              A Margarita foam shot poured from the can into its own cap. No bartender, no
-              equipment, nothing to measure.
-            </p>
+            <p className="eyebrow">{t.demo.eyebrow}</p>
+            <h1 className="section-headline">
+              <Lines text={t.demo.headline} />
+            </h1>
+            <p className="demo-sub">{t.demo.sub}</p>
           </div>
           <div className="demo-stage">
             <video
@@ -416,37 +239,31 @@ function PitchDeck() {
         </Slide>
 
         <Slide className="balance-slide">
-          <p className="eyebrow">The positioning</p>
-          <h1 className="section-headline">Healthy and fun, at the same time.</h1>
+          <p className="eyebrow">{t.balance.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.balance.headline} />
+          </h1>
           <div className="balance-grid">
-            <article>
-              <h2>The health side</h2>
-              <ul>
-                <li>No alcohol, in any reference</li>
-                <li>No added sugar</li>
-                <li>A short, readable ingredient list</li>
-                <li>A controlled portion, about 2 fl oz per serve</li>
-                <li>Collagen across the whole range</li>
-              </ul>
-            </article>
-            <article>
-              <h2>The pleasure side</h2>
-              <ul>
-                <li>A liquid foam that melts in the mouth</li>
-                <li>A serving gesture that films itself in three seconds</li>
-                <li>Indulgent flavors, not compromise flavors</li>
-                <li>An object that gets shared around the table</li>
-                <li>A brand that does not apologise for being alcohol-free</li>
-              </ul>
-            </article>
+            {[t.balance.health, t.balance.pleasure].map(({ title, points }) => (
+              <article key={title}>
+                <h2>{title}</h2>
+                <ul>
+                  {points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </Slide>
 
         <Slide className="markets-slide">
-          <p className="eyebrow">Where it sits</p>
-          <h1 className="section-headline">Two markets, and foam in between.</h1>
+          <p className="eyebrow">{t.markets.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.markets.headline} />
+          </h1>
           <div className="markets-grid">
-            {markets.map(({ name, line }) => (
+            {t.markets.items.map(({ name, line }) => (
               <article key={name}>
                 <h2>{name}</h2>
                 <p>{line}</p>
@@ -456,10 +273,12 @@ function PitchDeck() {
         </Slide>
 
         <Slide className="routes-slide">
-          <p className="eyebrow">Go to market</p>
-          <h1 className="section-headline">Two ways to reach people.</h1>
+          <p className="eyebrow">{t.routes.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.routes.headline} />
+          </h1>
           <div className="routes-grid">
-            {routes.map(({ number, name, line, points }) => (
+            {t.routes.items.map(({ number, name, line, points }) => (
               <article key={number}>
                 <span className="route-number">{number}</span>
                 <h2>{name}</h2>
@@ -475,80 +294,85 @@ function PitchDeck() {
         </Slide>
 
         <Slide className="home-slide">
-          <p className="eyebrow">01 / Consumer</p>
-          <h1 className="section-headline">Chill it. Shake it. Wow.</h1>
-          <p className="format-sub">
-            No bartender. No equipment. Just smooth, flavorful foam and an entirely new experience
-            ready in seconds.
-          </p>
-          <div className="format-flow" aria-label="Four-step home flow">
-            {homeSteps.map(({ number, title, note }, index) => (
+          <p className="eyebrow">{t.home.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.home.headline} />
+          </h1>
+          <p className="format-sub">{t.home.sub}</p>
+          <div className="format-flow" aria-label={t.home.flowLabel}>
+            {t.home.steps.map(({ number, title, note }, index) => (
               <div className="flow-item" key={number}>
                 <figure className="flow-step">
                   <span className="step-number">{number}</span>
                   <strong>{title}</strong>
                   <span className="step-note">{note}</span>
                 </figure>
-                {index < homeSteps.length - 1 && <span className="flow-arrow" aria-hidden="true" />}
-              </div>
-            ))}
-          </div>
-          <p className="format-cta">Turn every serve into an experience.</p>
-        </Slide>
-
-        <Slide className="format-slide">
-          <p className="eyebrow">02 / Hospitality</p>
-          <h1 className="section-headline">Faster service. Bigger impact.</h1>
-          <p className="format-sub">
-            No prep, no shaking, no wasted stock. One container feeds a whole night of service, and
-            the bar keeps its hands free.
-          </p>
-          <div className="format-flow" aria-label="Four-step service flow">
-            {serveSteps.map(({ number, title, note }, index) => (
-              <div className="flow-item" key={number}>
-                <figure className="flow-step">
-                  <span className="step-number">{number}</span>
-                  <strong>{title}</strong>
-                  <span className="step-note">{note}</span>
-                </figure>
-                {index < serveSteps.length - 1 && (
+                {index < t.home.steps.length - 1 && (
                   <span className="flow-arrow" aria-hidden="true" />
                 )}
               </div>
             ))}
           </div>
-          <p className="format-cta">Less preparation. More experience.</p>
+          <p className="format-cta">{t.home.cta}</p>
+        </Slide>
+
+        <Slide className="format-slide">
+          <p className="eyebrow">{t.serve.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.serve.headline} />
+          </h1>
+          <p className="format-sub">{t.serve.sub}</p>
+          <div className="format-flow" aria-label={t.serve.flowLabel}>
+            {t.serve.steps.map(({ number, title, note }, index) => (
+              <div className="flow-item" key={number}>
+                <figure className="flow-step">
+                  <span className="step-number">{number}</span>
+                  <strong>{title}</strong>
+                  <span className="step-note">{note}</span>
+                </figure>
+                {index < t.serve.steps.length - 1 && (
+                  <span className="flow-arrow" aria-hidden="true" />
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="format-cta">{t.serve.cta}</p>
         </Slide>
 
         <Slide className="keywords-slide">
-          <div className="keywords" aria-label="FOMUP in keywords">
+          <div className="keywords" aria-label={t.keywords.label}>
             <p className="keywords-wall">
-              {keywords.map((word, index) => (
+              {t.keywords.words.map((word, index) => (
                 <Fragment key={word}>
                   <span>{word}</span>
-                  {index < keywords.length - 1 ? " " : null}
+                  {index < t.keywords.words.length - 1 ? " " : null}
                 </Fragment>
               ))}
             </p>
           </div>
         </Slide>
 
-        {flavors.map((flavor) => (
-          <Slide className={`flavor-slide flavor-${flavor.key}`} key={flavor.key}>
-            <header className="flavor-head">
-              <p className="eyebrow">{flavor.role}</p>
-            </header>
-            <div className="flavor-stage">
-              <img src={flavor.src} alt={`FOMUP ${flavor.name}`} draggable={false} />
-            </div>
-            <footer className="flavor-foot">
-              <h1>{flavor.name}</h1>
-              <p>{flavor.note}</p>
-              <p className="flavor-tagline">{flavor.occasion}</p>
-              <small>250 ml / 8.5 fl oz</small>
-            </footer>
-          </Slide>
-        ))}
+        {flavors.map((flavor) => {
+          const copy = t.flavors[flavor.key];
+          return (
+            <Slide className={`flavor-slide flavor-${flavor.key}`} key={flavor.key}>
+              <header className="flavor-head">
+                <p className="eyebrow">{copy.role}</p>
+              </header>
+              <div className="flavor-stage">
+                <img src={flavor.src} alt={`FOMUP ${plain(copy.name)}`} draggable={false} />
+              </div>
+              <footer className="flavor-foot">
+                <h1>
+                  <Lines text={copy.name} />
+                </h1>
+                <p>{copy.note}</p>
+                <p className="flavor-tagline">{copy.occasion}</p>
+                <small>{t.flavorSize}</small>
+              </footer>
+            </Slide>
+          );
+        })}
 
         <Slide className="lineup-slide">
           {/* The photo has its own beige gradient background, noticeably darker than
@@ -560,60 +384,55 @@ function PitchDeck() {
             aria-hidden="true"
           />
           <figure className="lineup-frame">
-            <img
-              className="lineup-image"
-              src={lineup}
-              alt="The four FOMUP cans: Piña Colada, Margarita, Passion Mango and Blueberry Mint"
-              draggable={false}
-            />
+            <img className="lineup-image" src={lineup} alt={t.lineup.alt} draggable={false} />
             <figcaption className="lineup-caption">
-              <p className="eyebrow">The design</p>
-              <h2>Made to stand out.</h2>
-              <p className="lineup-note">
-                Premium design with playful energy, built to be noticed and shared.
-              </p>
-              <p className="lineup-note lineup-disclaimer">
-                Concept visual. Can and cap in development.
-              </p>
+              <p className="eyebrow">{t.lineup.eyebrow}</p>
+              <h2>
+                <Lines text={t.lineup.headline} />
+              </h2>
+              <p className="lineup-note">{t.lineup.note}</p>
+              <p className="lineup-note lineup-disclaimer">{t.lineup.disclaimer}</p>
             </figcaption>
           </figure>
         </Slide>
 
         <Slide className="model-slide">
           <div className="model-copy">
-            <p className="eyebrow">3D model</p>
-            <h1 className="section-headline">Turn it around.</h1>
-            <p className="model-sub">
-              The Margarita reference in 3D, modelled from the production drawings. Drag to turn it,
-              scroll or pinch to zoom, and take the cap off.
-            </p>
+            <p className="eyebrow">{t.model.eyebrow}</p>
+            <h1 className="section-headline">
+              <Lines text={t.model.headline} />
+            </h1>
+            <p className="model-sub">{t.model.sub}</p>
           </div>
           <BottleViewer active={active === MODEL_SLIDE} />
         </Slide>
 
         <Slide className="audience-slide">
-          <p className="eyebrow">Where it is served</p>
-          <h1 className="section-headline">Wherever people gather, FOMUP stands out.</h1>
+          <p className="eyebrow">{t.audience.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.audience.headline} />
+          </h1>
           <ul className="clean-list">
-            {audiences.map(({ label, note, Icon }) => (
-              <li key={label}>
-                <Icon strokeWidth={1.5} aria-hidden="true" />
-                <span className="list-title">{label}</span>
-                <span className="list-note">{note}</span>
-              </li>
-            ))}
+            {t.audience.items.map(({ label, note }, index) => {
+              const Icon = audienceIcons[index] ?? Martini;
+              return (
+                <li key={label}>
+                  <Icon strokeWidth={1.5} aria-hidden="true" />
+                  <span className="list-title">{label}</span>
+                  <span className="list-note">{note}</span>
+                </li>
+              );
+            })}
           </ul>
         </Slide>
 
         <Slide className="drinker-slide">
-          <p className="eyebrow">The shift</p>
+          <p className="eyebrow">{t.shift.eyebrow}</p>
           <h1 className="section-headline">
-            A generation drinking differently
-            <br />
-            and expecting more.
+            <Lines text={t.shift.headline} />
           </h1>
           <div className="trend-list">
-            {trends.map(({ title, note }) => (
+            {t.shift.trends.map(({ title, note }) => (
               <article key={title}>
                 <h2>{title}</h2>
                 <p>{note}</p>
@@ -623,47 +442,43 @@ function PitchDeck() {
         </Slide>
 
         <Slide className="tiers-slide">
-          <p className="eyebrow">Who drinks it</p>
-          <h1 className="section-headline">Three audiences, one product.</h1>
+          <p className="eyebrow">{t.tiers.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.tiers.headline} />
+          </h1>
           <ul className="clean-list tier-list">
-            {audienceTiers.map(({ rank, range, who, collections }) => (
+            {t.tiers.items.map(({ rank, range, note }) => (
               <li key={rank}>
                 <span className="tier-rank">{rank}</span>
                 <span className="list-title">{range}</span>
-                <span className="list-note">
-                  {who}. {collections}.
-                </span>
+                <span className="list-note">{note}</span>
               </li>
             ))}
           </ul>
         </Slide>
 
         <Slide className="collab-slide">
-          <p className="eyebrow">Collaborations</p>
-          <h1 className="section-headline">Built to collaborate. Designed to stand out.</h1>
+          <p className="eyebrow">{t.collab.eyebrow}</p>
+          <h1 className="section-headline">
+            <Lines text={t.collab.headline} />
+          </h1>
           <ul className="clean-list collab-list">
-            {collaborations.map(({ kind, note }) => (
+            {t.collab.items.map(({ kind, note }) => (
               <li key={kind}>
                 <span className="list-title">{kind}</span>
                 <span className="list-note">{note}</span>
               </li>
             ))}
           </ul>
-          <p className="format-cta">One innovation. Endless collaboration possibilities.</p>
+          <p className="format-cta">{t.collab.cta}</p>
         </Slide>
         <Slide className="contact-slide">
-          <p className="eyebrow">Let&apos;s create what&apos;s next</p>
+          <p className="eyebrow">{t.contact.eyebrow}</p>
           <h1>
-            More than a drink,
-            <br />a healthy celebration.
+            <Lines text={t.contact.headline} />
           </h1>
-          <p className="contact-line">
-            FOMUP is a Swiss-born innovation built for the US and European markets: an alcohol-free
-            foam shot, with no added sugar and collagen across the range.
-          </p>
-          <p className="contact-line contact-ask">
-            Ask us for a tasting, a sample or the full range.
-          </p>
+          <p className="contact-line">{t.contact.line}</p>
+          <p className="contact-line contact-ask">{t.contact.ask}</p>
           <div className="contact-details">
             <a className="email-link" href="mailto:fomup.drinks@gmail.com">
               fomup.drinks@gmail.com
@@ -672,7 +487,7 @@ function PitchDeck() {
               className="deck-button"
               href="mailto:fomup.drinks@gmail.com?subject=FOMUP%20pitch%20deck"
             >
-              Taste it <ArrowRight />
+              {t.contact.cta} <ArrowRight />
             </a>
           </div>
           <div className="contact-wordmark" aria-hidden="true">
@@ -681,17 +496,22 @@ function PitchDeck() {
         </Slide>
       </div>
 
-      <div className="deck-wordmark" aria-hidden="true">
-        FOMUP
+      {/* Top right corner: the wordmark, then the switch between the English and
+          the Japanese edition. */}
+      <div className="deck-top">
+        <div className="deck-wordmark" aria-hidden="true">
+          FOMUP
+        </div>
+        <LocaleSwitch />
       </div>
 
-      <nav className="deck-controls" aria-label="Slide navigation">
+      <nav className="deck-controls" aria-label={t.ui.navLabel}>
         <button
           type="button"
           className="arrow-button previous"
           onClick={previous}
           disabled={active === 0}
-          aria-label="Previous slide"
+          aria-label={t.ui.previous}
         >
           <ArrowLeft />
         </button>
@@ -702,7 +522,7 @@ function PitchDeck() {
               key={index}
               onClick={() => goTo(index)}
               className={active === index ? "active" : ""}
-              aria-label={`Go to slide ${index + 1}`}
+              aria-label={t.ui.goTo(index + 1)}
               aria-current={active === index ? "step" : undefined}
             />
           ))}
@@ -712,7 +532,7 @@ function PitchDeck() {
           className="arrow-button next"
           onClick={next}
           disabled={active === TOTAL_SLIDES - 1}
-          aria-label="Next slide"
+          aria-label={t.ui.next}
         >
           <ArrowRight />
         </button>

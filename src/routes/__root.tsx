@@ -109,7 +109,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The inline script below may already have switched lang to "ja" by the
+    // time React hydrates, hence the suppression on this one element.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
         {/* Runs before first paint: without it the deck renders, then the gate
@@ -118,6 +120,15 @@ function RootShell({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{
             __html:
               'try{if(!localStorage.getItem("fomup.deck.nda.v1"))document.documentElement.classList.add("is-locked")}catch(e){document.documentElement.classList.add("is-locked")}',
+          }}
+        />
+        {/* Same idea for the language: the Japanese fonts and sizes hang off
+            the lang attribute, so it is set before the first paint. Mirrors
+            detect() in src/lib/locale.ts and must be kept in step with it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){var l;try{var p=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();if(p==="ja"||p==="jp")l="ja";else if(p==="en")l="en";else{var s=localStorage.getItem("fomup.deck.locale.v1");if(s==="ja"||s==="en")l=s}}catch(e){}if(!l)l=(navigator.language||"").toLowerCase().indexOf("ja")===0?"ja":"en";document.documentElement.lang=l})()',
           }}
         />
       </head>

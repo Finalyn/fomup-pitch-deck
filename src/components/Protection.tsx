@@ -1,4 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { LocaleSwitch } from "@/components/LocaleSwitch";
+import { Lines, useContent } from "@/content";
+import { useLocale } from "@/lib/locale";
 
 // Confidentiality gate, analytics consent and copy deterrence for the deck.
 //
@@ -30,6 +34,19 @@ function store(key: string, value: string) {
 }
 
 export function Protection() {
+  const locale = useLocale();
+  const t = useContent().gate;
+  // Read by the key listener below, which is bound once and must still copy
+  // the notice in whatever language is on screen when the key is pressed.
+  const clipboardNotice = useRef(t.clipboard);
+  clipboardNotice.current = t.clipboard;
+
+  // Fonts, line breaking and sizes all key off the lang attribute, and this
+  // component is the one piece that is mounted on every page.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   // Server rendered markup must not assume an answer, so everything starts
   // closed and the real state is read once the browser takes over.
   const [ready, setReady] = useState(false);
@@ -100,9 +117,7 @@ export function Protection() {
       // A bare PrintScreen copies the screen to the clipboard, and that copy
       // can be replaced. It is the one part here that removes something rather
       // than merely asking.
-      navigator.clipboard
-        ?.writeText(`FOMUP, confidential. Please contact us at ${CONTACT}`)
-        .catch(() => {});
+      navigator.clipboard?.writeText(clipboardNotice.current(CONTACT)).catch(() => {});
     };
 
     document.addEventListener("keydown", onKey);
@@ -125,6 +140,9 @@ export function Protection() {
     <>
       {locked && (
         <div className="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+          {/* The first thing a visitor meets is this page, so the choice of
+              language has to be offered here and not only inside the deck. */}
+          <LocaleSwitch className="gate-switch" />
           <form
             className="gate-panel"
             onSubmit={(event) => {
@@ -134,13 +152,9 @@ export function Protection() {
           >
             <p className="gate-mark">FOMUP</p>
             <h1 className="gate-title" id="gate-title">
-              Confidential
+              <Lines text={t.title} />
             </h1>
-            <p className="gate-line">
-              What follows is shared in confidence: product design, packaging and positioning that
-              are not public. By entering you agree not to copy, reproduce, photograph or pass on
-              anything in this deck, in whole or in part, without our written consent.
-            </p>
+            <p className="gate-line">{t.line}</p>
             <div className="gate-row">
               <label className="gate-check">
                 <input
@@ -148,10 +162,10 @@ export function Protection() {
                   checked={agreed}
                   onChange={(event) => setAgreed(event.target.checked)}
                 />
-                <span>I have read and agree to the above.</span>
+                <span>{t.check}</span>
               </label>
               <button className="gate-enter" type="submit" disabled={!agreed}>
-                Enter
+                {t.enter}
               </button>
             </div>
           </form>
@@ -162,13 +176,12 @@ export function Protection() {
         <div className="shot-notice" role="alert" onClick={() => setShot(false)}>
           <div className="shot-panel">
             <p className="gate-mark">FOMUP</p>
-            <h2 className="shot-title">Please, no screenshots.</h2>
-            <p className="gate-line">
-              This project is not public yet and we are protecting it. If you need the material, ask
-              us and we will send it to you properly.
-            </p>
+            <h2 className="shot-title">
+              <Lines text={t.shotTitle} />
+            </h2>
+            <p className="gate-line">{t.shotLine}</p>
             <a className="gate-enter shot-cta" href={`mailto:${CONTACT}?subject=FOMUP`}>
-              Contact us
+              {t.shotCta}
             </a>
           </div>
         </div>
@@ -176,22 +189,19 @@ export function Protection() {
 
       {!locked && askConsent && (
         <div className="consent" role="region" aria-label="Cookies">
-          <p className="consent-line">
-            We would like to measure how the deck is used. Analytics only, no advertising, and
-            nothing is loaded until you say yes.
-          </p>
+          <p className="consent-line">{t.consentLine}</p>
           {/* Both answers are the same size and weight: a decline that is harder
               to find than an accept is not consent. */}
           <div className="consent-actions">
             <button type="button" className="consent-button" onClick={() => answer(false)}>
-              Decline
+              {t.decline}
             </button>
             <button
               type="button"
               className="consent-button is-primary"
               onClick={() => answer(true)}
             >
-              Accept
+              {t.accept}
             </button>
           </div>
         </div>

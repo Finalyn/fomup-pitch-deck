@@ -1,6 +1,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+/* Japanese edition. Self-hosted and cut into unicode-range subsets, so nothing
+   is fetched from a third party and an English visit downloads none of it. */
+@import "@fontsource-variable/noto-sans-jp/wght.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -267,7 +270,22 @@ button { color: inherit; }
 .deck-button svg { width: 1rem; flex: 0 0 auto; }
 .contact-wordmark { position: absolute; right: -.04em; bottom: -.12em; font-family: var(--font-display); font-size: clamp(6rem, 24vw, 24rem); line-height: .75; letter-spacing: -.08em; opacity: .06; pointer-events: none; }
 
-.deck-wordmark { position: fixed; z-index: 30; top: clamp(1rem, 2.2vh, 1.6rem); right: clamp(1.25rem, 3vw, 3rem); font-family: var(--font-display); font-size: clamp(.75rem, 1.2vw, 1rem); font-weight: 900; letter-spacing: -.02em; pointer-events: none; }
+/* Top right corner: the wordmark and, at the very edge, the language switch.
+   The row is centred on the line the wordmark used to sit on by itself. */
+.deck-top { position: fixed; z-index: 30; top: clamp(.62rem, 1.5vh, 1.1rem); right: clamp(1.25rem, 3vw, 3rem); display: flex; align-items: center; gap: clamp(.6rem, 1.1vw, 1rem); pointer-events: none; transition: opacity 320ms ease, visibility 320ms ease; }
+.deck-wordmark { font-family: var(--font-display); font-size: clamp(.75rem, 1.2vw, 1rem); font-weight: 900; letter-spacing: -.02em; pointer-events: none; }
+/* Two inks so the same switch works on the cream slides, the dark one and the
+   gate: --ls-ink draws it, --ls-paper is what shows through the active side. */
+.locale-switch { --ls-ink: var(--foreground); --ls-paper: var(--background); display: inline-flex; border: 1px solid var(--ls-ink); pointer-events: auto; transition: border-color 320ms ease; }
+.locale-switch button { min-width: 2.1rem; padding: .34rem .55rem; border: 0; background: transparent; color: var(--ls-ink); font-family: var(--font-body); font-size: .62rem; font-weight: 800; line-height: 1.2; letter-spacing: .08em; cursor: pointer; transition: color 320ms ease, background 320ms ease; }
+/* System faces only: the label is on screen in the English edition too, and it
+   should not be the reason the Japanese webfont gets downloaded there. */
+.locale-switch button:lang(ja) { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; font-weight: 700; letter-spacing: .04em; }
+.locale-switch button[aria-pressed="true"] { background: var(--ls-ink); color: var(--ls-paper); cursor: default; }
+.locale-switch button[aria-pressed="false"]:hover { background: color-mix(in oklch, var(--ls-ink) 14%, transparent); }
+.locale-switch button:focus-visible { outline: 2px solid var(--ls-ink); outline-offset: 2px; }
+.deck-inverted .locale-switch, .gate .locale-switch { --ls-ink: var(--background); --ls-paper: var(--foreground); }
+.gate-switch { position: absolute; top: clamp(.62rem, 1.5vh, 1.1rem); right: clamp(1.25rem, 3vw, 3rem); }
 .deck-controls { position: fixed; z-index: 20; inset: auto 0 max(.7rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 2.75rem minmax(0, auto) 2.75rem; align-items: center; justify-content: center; gap: .8rem; pointer-events: none; }
 .arrow-button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 1px solid var(--foreground); border-radius: 50%; background: var(--background); cursor: pointer; pointer-events: auto; transition: opacity 160ms ease, background 160ms ease, color 160ms ease; }
 .arrow-button:hover { background: var(--foreground); color: var(--background); }
@@ -354,7 +372,11 @@ button { color: inherit; }
   /* Narrower than the slide and centred under the photo, but the lines stay
      left aligned inside the block. */
   .lineup-caption { left: 46%; right: auto; top: auto; bottom: max(3.25rem, env(safe-area-inset-bottom)); width: min(19rem, 70vw); max-width: none; transform: translateX(-50%); text-align: left; }
-  .deck-bare .deck-wordmark { opacity: 0; }
+  .deck-bare .deck-top { opacity: 0; visibility: hidden; }
+  /* No room up here for both languages next to the eyebrow, so a phone shows
+     one button: the language you can switch to. */
+  .deck-top .locale-switch button[aria-pressed="true"] { display: none; }
+  .locale-switch button { min-height: 1.75rem; padding: .34rem .7rem; }
   .lineup-caption h2 { font-size: .82rem; margin: .15rem 0 .18rem; }
   .lineup-note { font-size: .55rem; line-height: 1.28; }
   .lineup-disclaimer { margin-top: .4rem !important; }
@@ -422,3 +444,94 @@ img, video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: 
 body.is-shielded .deck { filter: blur(20px); }
 html.is-locked .deck { visibility: hidden; }
 html.is-locked body { overflow: hidden; }
+
+/* Japanese edition ---------------------------------------------------------- */
+
+/* The deck's type is set for Latin capitals: line heights under 1 and tight
+   negative tracking. Kana and kanji fill the whole em box, so the same values
+   make lines touch and characters collide. Everything below only applies when
+   the page is in Japanese (lang is set on <html> by the language switch). */
+
+/* The Latin faces come first and carry no Japanese glyphs, so FOMUP, digits and
+   English words keep the deck's own type and only kana and kanji fall through
+   to the Japanese face.
+   The display stack deliberately drops Helvetica and Arial: with both Arial
+   Black and Arial ahead of the webfont, Chrome on Windows at weight 900 paints
+   some kanji (使, 用, 成, 品 among them) in the system face instead, and a
+   headline comes out in two different weights. Measured, not guessed: with
+   only Arial Black in front every glyph comes from the webfont. */
+:root:lang(ja) {
+  --font-display: "Arial Black", "Noto Sans JP Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-body: "Helvetica Neue", Arial, "Noto Sans JP Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+/* The wordmarks and numerals are Latin only. They keep the original stack so
+   FOMUP looks the same in both editions on every device. */
+:is(.title-mark, .deck-wordmark, .contact-wordmark, .gate-mark, .route-number):lang(ja) { font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; }
+
+/* A headline phrase stays in one piece and the line only breaks between two. */
+.phrase { display: inline-block; }
+/* auto-phrase asks the browser to break between phrases instead of between any
+   two characters. Chrome and Edge honour it; elsewhere it is ignored and the
+   text wraps the ordinary way. */
+:lang(ja) { line-break: strict; word-break: auto-phrase; }
+
+/* Arial Black is heavy at its normal weight. The Japanese face is variable, so
+   the weight has to be asked for or the headlines come out regular. */
+:is(.idea-copy h1, .section-headline, .markets-grid h2, .flow-step strong, .keywords span, .flavor-foot h1, .routes-grid h2, .trend-list h2, .contact-slide h1, .gate-title, .shot-title):lang(ja) { font-weight: 900; letter-spacing: -.01em; font-feature-settings: "palt"; }
+.eyebrow:lang(ja) { letter-spacing: .12em; }
+
+.idea-copy h1:lang(ja) { font-size: clamp(2.1rem, 5vw, 5.6rem); line-height: 1.14; }
+.section-headline:lang(ja) { font-size: clamp(1.5rem, 3.7vw, 3.6rem); line-height: 1.16; }
+.markets-grid h2:lang(ja) { font-size: clamp(1.25rem, 2.9vw, 2.8rem); line-height: 1.15; }
+.routes-grid h2:lang(ja) { font-size: clamp(1.7rem, 4.2vw, 3.8rem); line-height: 1.1; }
+.trend-list h2:lang(ja) { font-size: clamp(1.05rem, 2.1vw, 2rem); line-height: 1.2; }
+.flow-step strong:lang(ja) { font-size: clamp(1.2rem, 2.3vw, 2.4rem); line-height: 1.15; }
+.flavor-foot h1:lang(ja) { font-size: clamp(2rem, 9.5vw, 4.6rem); line-height: 1.08; margin-bottom: .55rem; }
+.contact-slide h1:lang(ja) { font-size: clamp(2.2rem, 6.6vw, 6.6rem); line-height: 1.1; }
+.gate-title:lang(ja), .shot-title:lang(ja) { font-size: clamp(1.8rem, 4.4vw, 3.1rem); line-height: 1.15; }
+.lineup-caption h2:lang(ja) { font-weight: 700; line-height: 1.3; letter-spacing: 0; }
+.list-title:lang(ja) { font-weight: 500; font-size: clamp(1.15rem, 2.7vw, 2.4rem); line-height: 1.2; letter-spacing: 0; }
+.keywords span:lang(ja) { line-height: 1.12; letter-spacing: -.02em; }
+/* Japanese words are shorter but every character is a full em wide, so the
+   wall wants a slightly larger size to fill the page the way the English does. */
+.keywords-wall:lang(ja) { font-size: min(10.5vh, 5.4vw); gap: .22em .5em; }
+
+/* Running text: Japanese reads at a more open leading, and measures given in
+   ch (the width of a zero) come out at about half the intended length. */
+:is(.body-copy, .shot-sub, .demo-sub, .model-sub, .format-sub, .markets-grid p, .trend-list p, .contact-line, .gate-line, .consent-line, .route-line):lang(ja) { line-height: 1.65; }
+:is(.list-note, .balance-grid li, .routes-grid li, .step-note, .lineup-note, .flavor-foot p, .gate-check):lang(ja) { line-height: 1.5; }
+.body-copy:lang(ja) { max-width: 30em; }
+.shot-sub:lang(ja) { max-width: 36em; }
+.demo-sub:lang(ja) { max-width: 26em; }
+.model-sub:lang(ja) { max-width: 34em; }
+.format-sub:lang(ja) { max-width: 30em; font-size: clamp(.95rem, 1.5vw, 1.3rem); }
+.route-line:lang(ja) { max-width: 24em; }
+.step-note:lang(ja) { max-width: 13em; }
+.contact-line:lang(ja) { max-width: 38em; }
+.format-cta:lang(ja) { letter-spacing: .1em; }
+.balance-grid h2:lang(ja) { font-size: clamp(.72rem, 1.05vw, .92rem); }
+.balance-grid li:lang(ja)::before, .routes-grid li:lang(ja)::before { top: .62em; }
+
+@media (min-width: 641px) and (orientation: landscape) {
+  .flavor-foot h1:lang(ja) { font-size: clamp(2.3rem, 5.4vw, 5.8rem); }
+  .flavor-foot p:lang(ja) { max-width: 24em; }
+}
+
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1180px) {
+  .idea-copy h1:lang(ja) { font-size: clamp(1.5rem, 7.4vw, 2.7rem); line-height: 1.16; }
+  .flow-step strong:lang(ja) { font-size: clamp(1.25rem, 6.6vw, 2rem); }
+  .step-note:lang(ja) { max-width: 18em; }
+  .trend-list h2:lang(ja) { font-size: clamp(1.1rem, 5.4vw, 1.6rem); }
+  .markets-grid h2:lang(ja) { font-size: clamp(1.2rem, 6.2vw, 1.8rem); }
+  .routes-grid h2:lang(ja) { font-size: clamp(1.5rem, 7.2vw, 2.2rem); }
+  .keywords span:lang(ja) { font-size: min(4.7vh, 9.4vw); line-height: 1.06; }
+  .keywords-wall:lang(ja) { font-size: inherit; }
+  .contact-slide h1:lang(ja) { font-size: clamp(1.9rem, 9.2vw, 3.4rem); }
+  .contact-line:lang(ja) { max-width: none; font-size: .86rem; line-height: 1.6; }
+  :is(.shot-sub, .demo-sub, .model-sub, .markets-grid p, .trend-list p):lang(ja) { line-height: 1.55; }
+}
+
+@media (max-height: 600px) {
+  .idea-copy h1:lang(ja) { font-size: clamp(1.7rem, 6vh, 2.8rem); }
+  .flow-step strong:lang(ja) { font-size: clamp(1.1rem, 4vh, 1.7rem); }
+}

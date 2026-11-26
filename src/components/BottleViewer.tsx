@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { useContent } from "@/content";
+
 // three.js and the model together weigh far more than the rest of the deck, so
 // nothing is fetched until the slide is actually reached.
 type Props = { active: boolean };
@@ -11,6 +13,7 @@ const slug = (name: string) => name.replace(/\s/g, "_").replace(/[[\].:/]/g, "")
 const CAP_NODE = slug("Capuchon amovible | gobelet vert transparent");
 
 export function BottleViewer({ active }: Props) {
+  const t = useContent().model;
   const holder = useRef<HTMLDivElement | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">("idle");
   const [capOn, setCapOn] = useState(true);
@@ -147,9 +150,7 @@ export function BottleViewer({ active }: Props) {
     <div className="viewer">
       <div className="viewer-stage" ref={holder} data-status={status}>
         {status !== "ready" && (
-          <p className="viewer-status">
-            {status === "failed" ? "3D unavailable on this device" : "Loading the can"}
-          </p>
+          <p className="viewer-status">{status === "failed" ? t.failed : t.loading}</p>
         )}
       </div>
       <button
@@ -162,7 +163,7 @@ export function BottleViewer({ active }: Props) {
           capRef.current?.(next);
         }}
       >
-        {capOn ? "Remove the cap" : "Put the cap back"}
+        {capOn ? t.capOff : t.capOn}
       </button>
     </div>
   );
